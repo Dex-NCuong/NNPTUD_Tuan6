@@ -59,3 +59,6 @@ typings/
 
 # next.js build output
 .next
+
+# RSA Keys (bảo mật - không đẩy lên git)
+keys/

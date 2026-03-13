@@ -1,4 +1,5 @@
 let userModel = require('../schemas/users');
+let bcrypt = require('bcrypt');
 
 module.exports = {
     CreateAnUser: function (username, password,
@@ -52,5 +53,16 @@ module.exports = {
         } catch (error) {
             return false
         }
+    },
+    ChangePassword: async function (user, oldPassword, newPassword) {
+        // Kiểm tra oldPassword có khớp với password đang lưu không
+        let isMatch = bcrypt.compareSync(oldPassword, user.password);
+        if (!isMatch) {
+            return { success: false, message: "Mat khau cu khong chinh xac" };
+        }
+        // Cập nhật password mới (schema sẽ tự hash qua pre-save hook)
+        user.password = newPassword;
+        await user.save();
+        return { success: true, message: "Doi mat khau thanh cong" };
     }
 }
